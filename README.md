@@ -1,185 +1,70 @@
-# Olist E-Commerce Data Analysis Project
+# Olist Brazilian E-Commerce — End-to-End Data Analytics Project
+
+An end-to-end data analytics project built on the **Olist Brazilian E-Commerce** dataset, covering the full workflow from raw data cleaning and exploratory analysis in **Python**, to business querying in **PostgreSQL**, to interactive **Power BI** executive reporting.
+
+---
 
 ## Project Overview
 
-This project analyzes the Olist Brazilian E-Commerce dataset to understand business performance, customer behavior, sales trends, product performance, and delivery operations.
+The goal of this project is to analyze e-commerce operations across four core pillars:
+1. **Sales & Revenue Performance** — tracking revenue, order volume, payment methods, and top-performing product categories.
+2. **Customer Behavior & Satisfaction** — evaluating customer counts, review scores across categories, and purchasing patterns.
+3. **Delivery Operations & SLAs** — measuring on-time vs. late delivery rates, delay buckets, and regional fulfillment performance.
+4. **Executive Reporting** — consolidating insights into a clean, navigable 3-page Power BI dashboard built for decision-makers.
 
-The goal is to transform raw e-commerce data into meaningful business insights using **Python, SQL, PostgreSQL, and Power BI**. The analysis focuses on identifying business challenges and providing data-driven recommendations to improve operational efficiency and customer satisfaction.
+---
 
-## Business Objectives
+## Tech Stack
 
-- Analyze overall revenue and order performance.
-- Identify top-performing products and product categories.
-- Understand customer purchasing and repeat-purchase behavior.
-- Evaluate delivery performance and late deliveries.
-- Analyze customer reviews and satisfaction.
-- Identify underperforming products, categories, and sellers.
-- Develop actionable business recommendations using data.
+* **Data Cleaning & EDA:** Python (`Pandas`, `NumPy`, `Matplotlib`, `Seaborn`)
+* **Database & SQL Analysis:** PostgreSQL (Joins, Aggregations, CTEs, Subqueries, Window Functions)
+* **BI & Visualization:** Power BI Desktop, DAX
+* **Version Control:** Git & GitHub
 
-## Tools & Technologies
+---
 
-| Tool | Purpose |
-|---|---|
-| Python | Data cleaning and preprocessing |
-| Pandas & NumPy | Data manipulation and analysis |
-| Matplotlib & Seaborn | Exploratory data analysis and visualization |
-| PostgreSQL | Data storage and advanced SQL analysis |
-| Power BI | Interactive dashboards and business reporting |
-| SQL | Business analysis, aggregations, joins, CTEs, and window functions |
+## Workflow
 
-## Dataset
+### 1. Data Preparation & EDA (Python)
+* Cleaned and merged raw Olist tables (orders, order items, customers, payments, reviews, products, sellers).
+* Handled missing values, standardized date/timestamp formats, and removed anomalies.
+* Conducted exploratory data analysis using `Matplotlib` and `Seaborn` to identify initial distributions, outliers, and trends.
 
-The project uses the Olist Brazilian E-Commerce Public Dataset.
+### 2. Business Analysis (PostgreSQL)
+* Loaded the cleaned dataset into PostgreSQL.
+* Wrote structured SQL queries using **joins, aggregations, CTEs, subqueries, and window functions** to answer key business questions on:
+  * Monthly and yearly revenue/order trends
+  * Top revenue-generating product categories and seller hubs
+  * Payment type distribution
+  * Delivery delay patterns and customer review correlations
 
-The dataset contains information about:
-- Customers
-- Orders
-- Order items
-- Payments
-- Products
-- Sellers
-- Product categories
-- Geolocation
-- Customer reviews
+### 3. Interactive Dashboarding (Power BI & DAX)
+Built a cohesive **3-page Power BI dashboard** with a unified navigation sidebar, synced slicers, and custom DAX measures:
 
-The original dataset contains multiple related CSV files that were cleaned and prepared for analysis.
+* **Page 1 — Olist Business Dashboard:**
+  * KPI cards for **Total Revenue**, **Avg. Monthly Revenue**, **Total Orders**, and **Total Customers**.
+  * Monthly order trends, average review scores by category, top 10 product performance table with conditional data bars, and category order breakdown.
+* **Page 2 — Olist Delivery Dashboard:**
+  * KPI cards for **Delivered Orders**, **Late Delivery %**, **Average Review Score**, and **Avg. Delivery Days / On-Time %**.
+  * Late orders by state, On-Time vs. Late order split, late delivery % by product category, Brazil-focused geographic map, and bucketed delivery delay analysis.
+* **Page 3 — Olist Executive Overview:**
+  * Yearly order growth, payment-type revenue breakdown, geographic seller summary table, and concise, data-backed recommendations.
 
-## Project Workflow
+---
 
-### 1. Data Cleaning & Preprocessing — Python
+## Key Insights
 
-- Loaded and inspected the datasets using Pandas.
-- Examined missing values and duplicate records.
-- Handled data-quality issues.
-- Converted date columns into appropriate formats.
-- Created additional analytical features.
-- Prepared the cleaned dataset for SQL analysis.
+* **Payment Concentration:** Credit cards drive the majority of platform revenue, followed by boleto.
+* **Delivery & Fulfillment:** Late deliveries are heavily concentrated in high-volume states (such as SP and RJ) and directly impact customer review scores.
+* **Actionable Tracking:** Grouping delays into discrete buckets (e.g., *On Time*, *1–3 Days Late*, *4–7 Days Late*, *8–14 Days Late*, *15+ Days Late*) and tracking **average** review scores provides far clearer operational visibility than ungrouped totals.
 
-### 2. Exploratory Data Analysis — Python
+---
 
-Performed exploratory analysis to understand:
-
-- Sales and revenue trends.
-- Product and category performance.
-- Customer review distribution.
-- Delivery performance.
-- Customer purchasing patterns.
-- Regional sales distribution.
-
-### 3. SQL Business Analysis — PostgreSQL
-
-Used PostgreSQL to answer business questions through SQL queries involving:
-
-- GROUP BY and HAVING.
-- JOIN operations.
-- Common Table Expressions (CTEs).
-- Subqueries.
-- Aggregate functions.
-- Window functions.
-- RANK, DENSE_RANK, and LAG.
-- Customer segmentation.
-- Monthly revenue analysis.
-- Delivery performance analysis.
-- Seller and product performance.
-
-### 4. Power BI Dashboard
-
-Designed a multi-page business dashboard to communicate the findings.
-
-**Page 1 — Executive Overview**
-- Total Revenue
-- Total Orders
-- Total Customers
-- Average Order Value
-- Average Review Score
-- Monthly revenue trends
-- Category and regional performance
-
-**Page 2 — Business Challenges & Root Causes**
-- Late delivery performance
-- Customer satisfaction patterns
-- Underperforming products
-- Seller performance
-- Customer retention patterns
-- Revenue trends and declines
-
-**Page 3 — Business Recommendations**
-- Recommendations to improve delivery operations.
-- Strategies to improve customer satisfaction.
-- Customer retention opportunities.
-- Product and category improvement strategies.
-- Seller performance monitoring.
-
-**Page 4 — Expected Business Impact**
-- Key performance indicators to monitor.
-- Proposed improvement targets.
-- Revenue growth monitoring.
-- Delivery and customer satisfaction targets.
-
-*Note: The dataset does not include product costs or operating expenses. Therefore, this project analyzes revenue and business performance rather than claiming actual profit or financial losses.*
-
-## Key Business Questions
-
-1. How is revenue changing over time?
-2. Which product categories generate the highest revenue?
-3. Which products contribute most to sales?
-4. Which states generate the highest revenue?
-5. What percentage of delivered orders arrive late?
-6. How does delivery performance relate to customer reviews?
-7. What percentage of customers make repeat purchases?
-8. Which sellers have high sales but comparatively low customer ratings?
-9. Which products have high demand but relatively low revenue?
-10. What business actions can improve customer experience and operational performance?
-
-## Project Structure
+## Repository Structure
 
 ```text
-Olist-Ecommerce-Data-Analysis/
-│
-├── data/
-│   └── olist_cleaned_data.csv
-│
-├── notebooks/
-│   └── exploratory_data_analysis.ipynb
-│
-├── sql/
-│   └── business_analysis_queries.sql
-│
-├── dashboard/
-│   └── olist_business_dashboard.pbix
-│
-├── images/
-│   └── dashboard_screenshots/
-│
-└── README.md
-```
-
-*Adjust the folder names and filenames to match the files actually uploaded to your repository.*
-
-## Skills Demonstrated
-
-- Data Cleaning and Preprocessing
-- Exploratory Data Analysis (EDA)
-- Python for Data Analytics
-- PostgreSQL and Advanced SQL
-- Business Intelligence
-- Power BI Dashboard Development
-- KPI Analysis
-- Customer Segmentation
-- Business Problem Solving
-- Data-Driven Recommendations
-
-## Conclusion
-
-This project demonstrates an end-to-end data analytics workflow, starting from raw e-commerce data and progressing through data cleaning, exploratory analysis, SQL-based business investigation, and interactive Power BI reporting.
-
-The objective is not just to visualize data, but to understand business performance, identify operational challenges, and communicate actionable recommendations.
-
-## Author
-
-**Kulkarni Ajanth**
-
-Aspiring Data Analyst | Python | SQL | PostgreSQL | Power BI
-
-GitHub: [ajanth1611](https://github.com/ajanth1611)
-
+data_analystics/
+├── notebooks/        # Python data cleaning & EDA notebooks
+├── sql/              # PostgreSQL analysis queries (CTEs, joins, window functions)
+├── dashboard/        # Power BI (.pbix) file and dashboard screenshots
+└── README.md         # Project documentation
